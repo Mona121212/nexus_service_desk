@@ -20,6 +20,4 @@ public static class ServiceDeskPermissions
     public const string RepairRequestsAdminList = RepairRequests + ".AdminList";
     public const string RepairRequestsApprove = RepairRequests + ".Approve";
     public const string RepairRequestsReject = RepairRequests + ".Reject";
-    public const string MenusManage = GroupName + ".Menus.Manage";
-    public const string RoleMenusManage = GroupName + ".RoleMenus.Manage";
 }

@@ -44,10 +44,6 @@ public class ServiceDeskPermissionDefinitionProvider : PermissionDefinitionProvi
         repairRequestsGroup.AddChild(ServiceDeskPermissions.RepairRequestsAdminList, L("Permission:RepairRequests.AdminList"));
         repairRequestsGroup.AddChild(ServiceDeskPermissions.RepairRequestsApprove, L("Permission:RepairRequests.Approve"));
         repairRequestsGroup.AddChild(ServiceDeskPermissions.RepairRequestsReject, L("Permission:RepairRequests.Reject"));
-
-        // Menu management permissions
-        serviceDeskGroup.AddPermission(ServiceDeskPermissions.MenusManage, L("Permission:Menus.Manage"));
-        serviceDeskGroup.AddPermission(ServiceDeskPermissions.RoleMenusManage, L("Permission:RoleMenus.Manage"));
     }
 
     private static LocalizableString L(string name)

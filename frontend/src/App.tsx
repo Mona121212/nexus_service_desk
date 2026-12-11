@@ -11,11 +11,8 @@ import { RepairEdit } from "./pages/repairs/RepairEdit";
 import { ElectricianList } from "./pages/electrician/ElectricianList";
 import { ElectricianQuote } from "./pages/electrician/ElectricianQuote";
 import { AdminApprovals } from "./pages/admin/AdminApprovals";
-import { AdminMenus } from "./pages/admin/AdminMenus";
-import { AdminRoleMenus } from "./pages/admin/AdminRoleMenus";
 import { AdminRepairs } from "./pages/admin/AdminRepairs";
 import { AdminUsers } from "./pages/admin/AdminUsers";
-import { AdminRoles } from "./pages/admin/AdminRoles";
 import "./App.css";
 
 function App() {
@@ -97,34 +94,10 @@ function App() {
           }
         />
         <Route
-          path="/admin/menus"
-          element={
-            <ProtectedRoute>
-              <AdminMenus />
-            </ProtectedRoute>
-          }
-        />
-        <Route
-          path="/admin/role-menus"
-          element={
-            <ProtectedRoute>
-              <AdminRoleMenus />
-            </ProtectedRoute>
-          }
-        />
-        <Route
           path="/admin/users"
           element={
             <ProtectedRoute>
               <AdminUsers />
-            </ProtectedRoute>
-          }
-        />
-        <Route
-          path="/admin/roles"
-          element={
-            <ProtectedRoute>
-              <AdminRoles />
             </ProtectedRoute>
           }
         />

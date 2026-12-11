@@ -15,7 +15,6 @@ using Volo.Abp.OpenIddict.EntityFrameworkCore;
 using Volo.Abp.TenantManagement;
 using Volo.Abp.TenantManagement.EntityFrameworkCore;
 using Nexus.ServiceDesk.RepairRequests;
-using Nexus.ServiceDesk.AppMenus;
 
 namespace Nexus.ServiceDesk.EntityFrameworkCore;
 
@@ -30,8 +29,6 @@ public class ServiceDeskDbContext :
     /* Add DbSet properties for your Aggregate Roots / Entities here. */
 
     public DbSet<RepairRequest> RepairRequests { get; set; } = null!;
-    public DbSet<AppMenu> AppMenus { get; set; } = null!;
-    public DbSet<AppRoleMenu> AppRoleMenus { get; set; } = null!;
 
     #region Entities from the modules
 
@@ -123,56 +120,6 @@ public class ServiceDeskDbContext :
             b.HasIndex(x => new { x.ApprovalStatus, x.CreationTime }).HasDatabaseName("ix_rr_approval_created_at");
             b.HasIndex(x => new { x.IsCancelled, x.CreationTime }).HasDatabaseName("ix_rr_cancelled_created_at");
             b.HasIndex(x => new { x.ElectricianId, x.CreationTime }).HasDatabaseName("ix_rr_electrician_created_at");
-        });
-
-        // AppMenu
-        builder.Entity<AppMenu>(b =>
-        {
-            b.ToTable("AppMenus", ServiceDeskConsts.DbSchema);
-            b.ConfigureByConvention();
-
-            b.Property(x => x.Code).IsRequired().HasMaxLength(64);
-            b.HasIndex(x => x.Code).IsUnique();
-
-            b.Property(x => x.Name).IsRequired().HasMaxLength(128);
-            b.Property(x => x.Path).HasMaxLength(256);
-            b.Property(x => x.Icon).HasMaxLength(64);
-            b.Property(x => x.SortOrder).IsRequired().HasDefaultValue(0);
-            b.Property(x => x.IsEnabled).IsRequired().HasDefaultValue(true);
-
-            // Self-referencing relationship
-            b.HasOne(x => x.Parent)
-                .WithMany(x => x.Children)
-                .HasForeignKey(x => x.ParentId)
-                .OnDelete(DeleteBehavior.SetNull);
-
-            // Indexes
-            b.HasIndex(x => new { x.ParentId, x.SortOrder }).HasDatabaseName("ix_app_menus_parent_sort");
-            b.HasIndex(x => x.IsEnabled).HasDatabaseName("ix_app_menus_enabled");
-        });
-
-        // AppRoleMenu
-        builder.Entity<AppRoleMenu>(b =>
-        {
-            b.ToTable("AppRoleMenus", ServiceDeskConsts.DbSchema);
-            b.HasKey(x => new { x.RoleId, x.MenuId });
-
-            b.Property(x => x.RoleId).IsRequired();
-            b.Property(x => x.MenuId).IsRequired();
-            b.Property(x => x.CreatedAt).IsRequired();
-
-            // Foreign keys
-            b.HasOne(x => x.Menu)
-                .WithMany()
-                .HasForeignKey(x => x.MenuId)
-                .OnDelete(DeleteBehavior.Cascade);
-
-            // Note: RoleId references AbpRoles table, which is managed by ABP Identity module
-            // We don't configure the foreign key here as it's handled by ABP
-
-            // Indexes
-            b.HasIndex(x => x.RoleId).HasDatabaseName("ix_arm_role");
-            b.HasIndex(x => x.MenuId).HasDatabaseName("ix_arm_menu");
         });
     }
 }

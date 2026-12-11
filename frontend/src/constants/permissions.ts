@@ -24,13 +24,8 @@ export const Permissions = {
     Reject: 'ServiceDesk.RepairRequests.Reject',
   },
   
-  // Menus permissions
-  Menus: {
-    Manage: 'ServiceDesk.Menus.Manage',
-  },
-  
-  // RoleMenus permissions
-  RoleMenus: {
-    Manage: 'ServiceDesk.RoleMenus.Manage',
+  // ABP Identity permissions
+  Identity: {
+    Users: 'AbpIdentity.Users',
   },
 } as const;
